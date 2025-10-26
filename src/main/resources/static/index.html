@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Financial Advisor — Premium</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="hero">
+    <div class="card">
+      <header class="card-header">
+        <h1>AI Financial Advisor</h1>
+        <p class="tag">Luxury interface • Expert advice • Localized</p>
+      </header>
+
+      <form id="advisorForm" class="form">
+        <div class="row">
+          <label>Age</label>
+          <input type="number" id="age" value="30" min="1" required>
+        </div>
+        <div class="row">
+          <label>Country (ISO2)</label>
+          <input type="text" id="country" value="IN" maxlength="2" required>
+        </div>
+        <div class="row">
+          <label>Risk Preference</label>
+          <select id="risk">
+            <option value="CONSERVATIVE">Conservative</option>
+            <option value="MODERATE" selected>Moderate</option>
+            <option value="AGGRESSIVE">Aggressive</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Investment Horizon</label>
+          <select id="horizon">
+            <option value="SHORT">Short</option>
+            <option value="LONG" selected>Long</option>
+          </select>
+        </div>
+
+        <div class="row full">
+          <label>Your question</label>
+          <textarea id="question" rows="4">I want to invest 100000 rupees in mutual funds. Is this a good strategy?</textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Get Advice</button>
+        </div>
+      </form>
+
+      <div id="result" class="result hidden">
+        <div id="loading" class="loading hidden">Processing…</div>
+        <div id="output"></div>
+      </div>
+
+      <footer class="card-footer">
+        <small>Disclaimer: For information only. Not financial advice.</small>
+      </footer>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
